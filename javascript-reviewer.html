@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JavaScript • Practice Studio</title>
+<style>
+:root{--ink:#22243a;--muted:#65687a;--paper:#f6f7fb;--line:#e2e5ee;--accent:#5046c9;--soft:#efedff;--green:#186343;--greenbg:#edf8f1;--red:#a13535;--redbg:#fff1f0;--amber:#79541a;--amberbg:#fff8e8}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,select,input{font:inherit}button,select{cursor:pointer}button{border:1px solid var(--line);background:white;color:var(--ink);padding:10px 17px;border-radius:10px;font-weight:650;transition:background .15s,transform .15s}button:hover:not(:disabled){background:#f2f0ff;border-color:#a7a0e6}button:active:not(:disabled){transform:translateY(1px)}button:disabled{cursor:default;opacity:.45}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #988df4;outline-offset:3px}.primary{background:var(--accent);border-color:var(--accent);color:white}.primary:hover:not(:disabled){background:#4036ac}.quiet{background:transparent}.small{font-size:13px;padding:7px 11px}a{color:var(--accent)}header{border-bottom:1px solid var(--line);background:#fff}header .bar{max-width:1320px;margin:auto;padding:19px 32px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:12px;font-weight:750;letter-spacing:-.4px;font-size:18px}.logo{display:grid;place-items:center;background:#f4d75e;border-radius:10px;width:42px;height:42px;font-size:21px;color:#292417;letter-spacing:-1px}.brand small{display:block;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;line-height:1.2}.pill{font-size:12px;color:var(--accent);background:var(--soft);border-radius:30px;padding:5px 11px;font-weight:650;white-space:nowrap}.shell{max-width:1320px;margin:32px auto;display:grid;grid-template-columns:230px minmax(0,1fr);gap:32px;padding:0 32px}.sidebar{align-self:start;position:sticky;top:24px}.eyebrow{font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:1.6px;color:var(--muted)}.side-title{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px}.map{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.map button{padding:8px 0;position:relative;border-radius:9px;font-size:13px;min-height:40px}.map .current{outline:2px solid var(--accent);outline-offset:2px}.good{background:var(--greenbg)!important;color:var(--green)!important;border-color:#b4dbc3!important}.bad{background:var(--redbg)!important;color:var(--red)!important;border-color:#ecc1bd!important}.map button.good:after,.map button.bad:after{position:absolute;right:2px;top:-3px;font-size:10px}.map button.good:after{content:'✓'}.map button.bad:after{content:'×'}.legend{font-size:11px;color:var(--muted);display:flex;gap:12px;margin:14px 0 22px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;background:#c3c7d5}.dot.g{background:#3a8964}.dot.r{background:#c56760}.stats{background:white;border:1px solid var(--line);padding:18px;border-radius:14px;margin:20px 0}.statline{display:flex;justify-content:space-between;gap:5px;font-size:13px;margin:8px 0}.statline b{font-variant-numeric:tabular-nums}.sidebar p{font-size:12px;color:var(--muted);line-height:1.6}.sidebuttons{display:flex;flex-direction:column;gap:8px}.intro{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:24px}h1{font-size:30px;line-height:1.25;letter-spacing:-1px;margin:5px 0 7px}p{margin:8px 0}.muted{color:var(--muted)}.intro p{font-size:14px}.track{height:6px;background:#e5e4ef;border-radius:10px;overflow:hidden;margin:10px 0 24px}.fill{height:100%;background:var(--accent);transition:width .25s}.progress-label{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.card{border:1px solid var(--line);background:#fff;border-radius:18px;box-shadow:0 5px 25px #28244004;overflow:hidden}.question-head{padding:27px 30px 18px}.meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:12px}h2{font-size:23px;line-height:1.3;letter-spacing:-.5px;margin:0 0 13px}h3{font-size:17px;margin:0 0 5px}.prompt{white-space:pre-line;max-width:78ch}.workspace{padding:0 30px 27px}.codebox{background:#222638;color:#e4e7f4;border-radius:12px;margin:0 0 23px;overflow:hidden}.code-label{padding:9px 16px;font:11px/1.6 system-ui,sans-serif;color:#b2b9d0;border-bottom:1px solid #ffffff12;letter-spacing:1px;text-transform:uppercase;display:flex;justify-content:space-between}.codebox pre{font:13px/1.85 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding:17px 19px;margin:0;tab-size:2}.slot{background:#f7d96b;color:#282416;border-radius:4px;padding:1px 6px;font-weight:bold}.answer-title{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:18px 0 12px;font-size:13px}.answer-title span{color:var(--muted);font-size:12px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{padding:15px;border:1px solid var(--line);border-radius:11px;min-width:0}.field label{font-size:13px;font-weight:650;display:block;margin-bottom:8px;overflow-wrap:anywhere}.field select{width:100%;padding:10px 30px 10px 10px;border:1px solid #cfd3df;border-radius:8px;color:var(--ink);background:#fff;font-size:13px;min-height:42px;text-overflow:ellipsis}.field select:disabled{opacity:1;color:var(--ink);cursor:default}.field .explain{font-size:12px;line-height:1.65;margin-top:10px;overflow-wrap:anywhere}.result-label{display:block;font-weight:750;margin-bottom:4px}.result-label code{font-size:12px;white-space:pre-wrap}.field.wide{grid-column:1/-1}.choices{display:grid;gap:10px;border:0;padding:0;margin:0}.choices legend{font-size:13px;font-weight:650;margin-bottom:12px}.option{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}.option:has(input:checked){background:var(--soft);border-color:#a7a0e6}.option span{white-space:pre-wrap}.code-bank{margin-bottom:20px;display:grid;gap:8px}.code-segment{padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--paper)}.code-segment strong{font-size:12px}.code-segment pre{margin:5px 0 0;font:12px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.source-list{margin-top:15px;font-size:12px;color:var(--muted)}.source-list summary{cursor:pointer}.source-list ul{padding-left:20px;margin:7px 0}.option input{accent-color:var(--accent);flex:none}.feedback{margin-top:22px;padding:20px;border-radius:12px;border:1px solid var(--line)}.feedback p{font-size:13px;line-height:1.7}.feedback.partial{background:var(--amberbg);border-color:#e5d3a3;color:var(--amber)}.source-note{margin-top:15px;border-top:1px solid #00000018;padding-top:12px;font-size:12px;line-height:1.7}.source-note strong{display:block}.actions{border-top:1px solid var(--line);padding:18px 30px;display:flex;justify-content:space-between;gap:12px;align-items:center;background:#fcfcff}.actions .right{display:flex;align-items:center;gap:12px}.hint{font-size:12px;color:var(--muted)}.footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin:18px 1px}.mobile-jump{display:none}.summary{padding:30px}.summary .big{font-size:48px;font-weight:800;line-height:1.1;letter-spacing:-2px}.scorecards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}.scorebox{border:1px solid var(--line);border-radius:12px;padding:18px}.scorebox b{display:block;font-size:26px;line-height:1.2}.scorebox span{font-size:12px;color:var(--muted)}.summary-actions{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0}.review-list{display:grid;gap:9px}.review-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:10px;padding:12px 14px}.review-row strong{display:block;font-size:13px}.review-row span{font-size:12px;color:var(--muted)}dialog{border:1px solid var(--line);border-radius:16px;max-width:410px;padding:26px;color:var(--ink);box-shadow:0 20px 100px #0003}dialog::backdrop{background:#15172a66}dialog p{font-size:14px;color:var(--muted)}dialog .row{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}[hidden]{display:none!important}
+@media(min-width:1100px){.workspace.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}.workspace.split .codebox{margin:0}.workspace.split .answer-title{margin-top:0}.workspace.split .fields{grid-template-columns:1fr}.workspace.split .feedback{grid-column:1/-1;margin-top:0}}
+@media(max-width:850px){.shell{grid-template-columns:1fr;max-width:760px;margin:23px auto;padding:0 18px}.sidebar{display:none}.mobile-jump{display:flex;align-items:center;gap:10px;margin-bottom:14px}.mobile-jump select{width:100%;max-width:100%;min-width:0;border:1px solid var(--line);border-radius:9px;padding:10px;color:var(--ink);background:white;font-size:13px}header .bar{padding:14px 18px}.brand{font-size:16px}.intro{margin-bottom:18px}h1{font-size:27px}.question-head{padding:23px 22px 16px}.workspace{padding:0 22px 23px}.actions{padding:16px 22px}.header-tag{display:none}}
+@media(max-width:520px){.fields{grid-template-columns:1fr}.shell{padding:0 12px}.question-head{padding:21px 18px 15px}.workspace{padding:0 18px 20px}.actions{padding:15px 18px}.actions .hint{display:none}.actions .right{gap:6px}.actions button{font-size:13px;padding:10px 12px}h2{font-size:21px}.intro p{font-size:13px}.intro .pill{display:none}.codebox pre{font-size:12px;padding:14px}.summary{padding:22px 18px}.scorecards{gap:7px}.scorebox{padding:12px 9px}.scorebox b{font-size:22px}.review-row{padding:10px}.review-row button{padding:7px 9px}.meta{font-size:11px}.answer-title{align-items:start}.answer-title span{text-align:right}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="brand"><span class="logo" aria-hidden="true">JS</span><div>Practice Studio<small>JavaScript reviewer</small></div></div><span class="pill header-tag">Learn one question at a time</span><button id="reset" class="quiet small">Start over</button></div></header>
+<div class="shell">
+<aside class="sidebar" aria-label="Practice navigation"><div class="side-title"><span class="eyebrow">Question map</span><span id="deck-count" class="muted"></span></div><nav class="map" id="map" aria-label="Questions"></nav><div class="legend"><span><i class="dot g"></i>Correct</span><span><i class="dot r"></i>Review</span><span><i class="dot"></i>To do</span></div><div class="stats" id="stats"></div><div class="sidebuttons"><button id="summary-side">View results</button><button id="shuffle" class="quiet">Shuffle order</button></div><p>Choose your answers, then check them. Every selection gets its own explanation.</p><p>33 unique questions across your five PDFs. The four added PDFs contain 12 new questions and 63 duplicate occurrences, shown only once. Answer-key corrections appear after checking.</p></aside>
+<main id="main"><div class="intro"><div><div class="eyebrow" id="round-label">Your study session</div><h1>A little practice. A lot of progress.</h1><p class="muted">Read the code. Make your call. Learn from every answer.</p></div><span class="pill">33 unique questions</span></div><div class="mobile-jump"><label class="sr" for="jump">Jump to question</label><select id="jump"></select><button id="summary-mobile" class="small">Results</button></div><div class="progress-label"><span id="progress-text"></span><span id="position-text"></span></div><div class="track" id="progress" role="progressbar" aria-label="Questions checked" aria-valuemin="0"><div class="fill" id="fill"></div></div><div id="screen"></div><div class="footer"><span id="save-status"></span><span>Untimed practice · Feedback after every question</span></div></main>
+</div>
+<div id="announce" class="sr" role="status" aria-live="polite"></div>
+<dialog id="reset-dialog" aria-labelledby="reset-title"><h3 id="reset-title">Start a fresh round?</h3><p>This clears your current answers and starts all 33 questions again.</p><div class="row"><button id="cancel-reset">Keep practicing</button><button id="confirm-reset" class="primary">Start fresh</button></div></dialog>
+<script>
+const F=(label,options,answer,why,also=[])=>({label,options,answer,why,also});
+const types=['string','array','object','number','undefined'];
+const yesno=['Yes','No'];
+const tf=['True','False'];
+const dom=['value','innerHTML','toLowerCase()'];
+const keys=['for','break','continue','while','do'];
+const Q=[
+{title:'A case-insensitive typing test',topic:'DOM & strings',pages:'2–6',prompt:'Complete the four blanks to compare the text typed into the input with the paragraph text. The comparison must ignore letter case.',code:`function validate() {
+  var input = document.getElementById("tester").[1];
+  var text = document.getElementById("userText").[2];
+  if (input.[3] == text.[4]) {
+    alert("Success");
+  }
+}
+
+// Relevant HTML:
+<p id="userText">When in the course of human events...</p>
+<input type="text" id="tester">
+<button onclick="validate()">Validate</button>`,fields:[F('[1] Read the input',dom,'value','value retrieves the text entered into a form input.'),F('[2] Read the paragraph',dom,'innerHTML','innerHTML reads the paragraph content. This sample paragraph contains only plain text.'),F('[3] Normalize the input',dom,'toLowerCase()','input is already a string. Convert it to lowercase for a case-insensitive comparison.'),F('[4] Normalize the paragraph',dom,'toLowerCase()','Both strings must use the same case before they are compared.')],note:'The PDF incorrectly repeats value and innerHTML in blanks 3 and 4. Both need toLowerCase(); otherwise it compares undefined properties and does not validate the typed text.',ref:'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/toLowerCase'},
+{title:'What changes after a function call?',topic:'Functions & objects',pages:'6–8',prompt:'Determine the three values printed by console.log() after change() runs.',code:`function change(student, course) {
+  student = "JavaScript Student";
+  course.name = "JavaScript";
+  course.grade = 100;
+}
+var sampleCourse = { name: "HTML", grade: 90 };
+var sampleStudent = "HTML Student";
+change(sampleStudent, sampleCourse);
+console.log(sampleStudent, sampleCourse.name, sampleCourse.grade);`,fields:[F('sampleStudent',['HTML Student','JavaScript Student'],'HTML Student','Reassigning the local student parameter does not change the original string variable.'),F('sampleCourse.name',['HTML','JavaScript'],'JavaScript','course and sampleCourse refer to the same object, so changing its name is visible outside the function.'),F('sampleCourse.grade',['90','100'],'100','The shared object’s grade property is updated to 100.')]},
+{title:'Trace the array',topic:'Arrays',pages:'8–10',prompt:'Select the four elements in their final order, from index 0 to index 3.',code:`var array = [20, 40, 60, 80];
+array.shift();
+array.pop();
+array.push(10);
+array.unshift(100);`,fields:[F('Index 0',['10','20','40','60','80','100'],'100','unshift(100) inserts 100 at the beginning.'),F('Index 1',['10','20','40','60','80','100'],'40','shift() removes 20. The existing 40 remains after the new first element.'),F('Index 2',['10','20','40','60','80','100'],'60','60 is not removed by either shift() or pop().'),F('Index 3',['10','20','40','60','80','100'],'10','pop() removes 80; push(10) appends 10.')],explain:'Array trace: [20,40,60,80] → [40,60,80] → [40,60] → [40,60,10] → [100,40,60,10].'},
+{title:'Read the typeof results',topic:'Types',pages:'10–15',prompt:'What string does each console.log() print?',code:`var n;
+console.log(typeof n);
+var a = "3.4";
+console.log(typeof a);
+var textArray = ["Welcome Back", "Enter a Name", "Incorrect Answer"];
+console.log(typeof textArray);
+var c = 2.4;
+console.log(typeof c);
+var tag = null;
+console.log(typeof tag);`,fields:[F('typeof n',types,'undefined','n is declared but has not been assigned a value.'),F('typeof a',types,'string','The quotation marks make "3.4" a string.'),F('typeof textArray',types,'object','Arrays are objects. Use Array.isArray() to test whether a value is an array.'),F('typeof c',types,'number','Both integer and floating-point numeric values use the number type.'),F('typeof tag',types,'object','typeof null returns "object", a historical JavaScript quirk. null is still a primitive value.')],note:'The PDF marks typeof textArray as "array". The actual result is "object"; typeof never returns "array".',ref:'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/typeof'},
+{title:'Format decimal places',topic:'Numbers',pages:'15–16',prompt:'An engineering application needs a function that accepts a number, value, and a number of decimal places, digits. Which return statement rounds and formats the number to exactly that many decimal places?',code:`function significance(value, digits) {
+  // Choose the return statement below.
+}`,radio:true,fields:[F('Choose one return statement',['return value.toPrecision(digits);','return value.toString(digits);','return value.toFixed(digits);','return value.valueOf(digits);'],'return value.toFixed(digits);','toFixed(digits) returns a string formatted to the requested number of digits after the decimal point. toPrecision() instead controls significant digits; toString() can use a number base; valueOf() returns the primitive value.')]},
+{title:'Global and local scope',topic:'Functions & objects',pages:'16–17',prompt:'For each statement, select Yes if it is true; otherwise select No. The second statement asks what happens when getProduct() is called.',code:`"use strict";
+var val1 = 25;
+var val2 = 4;
+function multiply() {
+  return val1 * val2;
+}
+console.log("Global multiply returns(): " + multiply());
+multiply(); // original line 09
+
+function getProduct() {
+  var val1 = 2;
+  var val2 = 3;
+  function multiply() {
+    return val1 * val2;
+  }
+  return multiply(); // original line 19
+}`,fields:[F('The call on original line 09 returns 100.',yesno,'Yes','The outer multiply() uses the global values: 25 × 4 = 100.'),F('The call on original line 19 returns 100.',yesno,'No','Inside getProduct(), the local multiply() uses local values: 2 × 3 = 6.')]},
+{title:'Move a date by a number of months',topic:'Dates',pages:'17–22',prompt:'Complete adjustMonth(value) so it returns today’s date adjusted by the supplied positive or negative number of months.',code:`function adjustMonth(value) {
+  [1]
+  [2]
+  [3]
+  return date;
+}`,fields:[F('[1] Initialize the Date object',['var date = new Date();','var date = Date();','var date = new Date;','var date = Date;'],'var date = new Date();','new Date() creates a Date object. With no arguments, new Date without parentheses is also valid. Date() alone returns a string; Date alone is the function.',['var date = new Date;']),F('[2] Get the current month',['var month = date.getMonth;','var month = getMonth();','var month = date.getMonth();','var month = getMonth;'],'var month = date.getMonth();','Call getMonth() on the date object to retrieve its zero-based month index.'),F('[3] Adjust the month',['date.setMonth(month + value);','setMonth(month + value);'],'date.setMonth(month + value);','setMonth() updates this Date object and handles year rollover. Days beyond the target month’s length can overflow into the next month.')],note:'Both new Date() and new Date are accepted here. The PDF highlights only the form with parentheses, but both construct a Date object.',ref:'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/new'},
+{title:'Add every other array element',topic:'Arrays & loops',pages:'22–26',prompt:'Initialize an array, fill it with 10 random integers, then add elements at indexes 0, 2, 4, 6, and 8.',code:`var numbers = [1];
+for (var i = 0; i < 10; i++) {
+  numbers.[2](Math.round(Math.abs(Math.random() * 10)));
+}
+var sum = 0;
+for (var j = 0; j < 10; j = [3]) {
+  sum += [4];
+}
+console.log(sum);`,fields:[F('[1] Empty array',['()','{}','[]','""'],'[]','[] creates an empty array.'),F('[2] Append each number',['pop','push','sort','splice'],'push','push() adds a new element at the end of the array.'),F('[3] Next index',['j++','j+1','j+2','j--'],'j+2','Advancing by 2 selects every other element. In this assignment, j = j++ would assign the old value back to j.'),F('[4] Element to add',['sum[j]','numbers[j]','numbers(j)','array[j]'],'numbers[j]','Use brackets to access index j in the numbers array.')],note:'The PDF incorrectly selects j++ and array[j]. The correct selections are j+2 and numbers[j]; j = j++ would keep j unchanged, and array is not defined in this snippet.',ref:'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Increment'},
+{title:'Types in an airline program',topic:'Types',pages:'26–30',prompt:'Determine the types of the indicated values after these assignments.',code:`var flightDestination = "Denver";
+var flight = 5;
+var roundTrip = 2489.58;
+var onTime = true;
+var id = flight + flightDestination;`,fields:[F('flightDestination',['Number','String','Boolean','Null','Undefined'],'String','"Denver" is a string literal.'),F('roundTrip',['Number','String','Boolean','Null','Undefined'],'Number','2489.58 is a numeric value.'),F('onTime',['Number','String','Boolean','Null','Undefined'],'Boolean','true is a Boolean value.'),F('id',['Number','String','Boolean','Null','Undefined'],'String','5 + "Denver" performs string concatenation and produces "5Denver".')],note:'The PDF marks id as Number. Because one operand is a string, the result is the string "5Denver".',ref:'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Addition'},
+{title:'Three ways to round',topic:'Numbers',pages:'30–32',prompt:'Select the final value of each variable.',code:`var ceil = Math.ceil(100.5);
+var floor = Math.floor(100.5);
+var round = Math.round(100.5);`,fields:[F('ceil',['100','101'],'101','Math.ceil() returns the smallest integer greater than or equal to its argument.'),F('floor',['100','101'],'100','Math.floor() returns the largest integer less than or equal to its argument.'),F('round',['100','101'],'101','Math.round() rounds to the nearest integer; a tie at .5 goes toward positive infinity.')]},
+{title:'Create January 1, 2017',topic:'Dates',pages:'32–34',prompt:'Choose the year, month index, and day arguments that initialize this date to January 1, 2017.',code:`var date = new Date([1], [2], [3]);`,fields:[F('[1] Year',['17','2017'],'2017','Use the full year. A year argument from 0 to 99 is treated as 1900 plus that number.'),F('[2] Month index',['0','1','Jan','January'],'0','In the numeric Date constructor, January is month index 0.'),F('[3] Day',['0','1'],'1','Days of the month begin at 1. Day 0 refers to the previous month’s last day.')]},
+{title:'Choose how to travel',topic:'Conditions',pages:'34–37',prompt:'Complete the supplied decision order: ride a bike when it is above 65 degrees and not raining. Otherwise, take the train if the fuel tank is half full or less; drive in the remaining cases.',code:`if (temperature > 65 [1] !raining)
+  advice = "Ride Bike";
+else if (fuelTank [2] .5)
+  advice = "Take Train";
+else
+  advice = "Drive your car";`,fields:[F('[1] Join the weather conditions',['&&','==','||','&','>'],'&&','Logical AND requires both warm weather and no rain.'),F('[2] Half a tank or less',['==','||','<=','&&','>'],'<=','<= includes both exactly half a tank and anything below half.')],explain:'The supplied if/else order gives the bicycle condition priority. The fuel test applies only when that first condition is false.'},
+{title:'Set the admission price',topic:'Conditions',pages:'37–39',prompt:'Under age 5 and ages 65 or older enter free. Ages 5 through 17 pay $10. Everyone else pays $20. Complete the two conditions.',code:`function ticketPrice(age) {
+  var price = 20;
+  [1]
+    price = 0;
+  }
+  [2]
+    price = 10;
+  }
+  return price;
+}`,fields:[F('[1] Free admission',['if (age <= 5 && age > 65) {','if (age < 5 && age >= 65) {','if (age <= 5 || age > 65) {','if (age < 5 || age >= 65) {'],'if (age < 5 || age >= 65) {','Either age below 5 OR age at least 65 qualifies. The boundary ages matter.'),F('[2] $10 admission',['if (age >= 5 && age < 18) {','if (age > 5 && age <= 18) {','if (age >= 5 || age < 18) {','if (age > 5 || age <= 18) {'],'if (age >= 5 && age < 18) {','Both limits must hold: age at least 5 AND below 18.')]},
+{title:'A Wednesday discount',topic:'Switch statements',pages:'39–44',prompt:'Complete the function so it returns 0.1 (10%) for "Wednesday" and 0 for every other day.',code:`function getDiscount(day) {
+  var discount = 0;
+  [1]
+    [2]
+      discount = .1;
+      break;
+    [3]
+      discount = 0;
+      break;
+  }
+  return discount;
+}`,fields:[F('[1] Open the decision block',['case (day) {','default (day) {','case (default) {','switch (day) {'],'switch (day) {','switch evaluates day and selects a matching case.'),F('[2] Wednesday branch',['case "Wednesday":','default:','case default:','switch "Wednesday"'],'case "Wednesday":','A case label specifies the value to match and ends with a colon.'),F('[3] All other days',['case "Wednesday":','default:','case default:','switch "Wednesday":'],'default:','default handles values that did not match a case.')]},
+{title:'Find orange and stop',topic:'Arrays & loops',pages:'44–48',prompt:'Choose keywords to traverse the array, skip null entries, and exit the loop as soon as orange is found.',code:`function doWork() {
+  var list = ['apple', 'pear', null, 'orange', 'banana'];
+  [1] (var i = 0; i < list.length; i++) {
+    if (list[i] == null)
+      [2];
+    if (list[i] == 'orange') {
+      alert('found');
+      [3];
+    }
+    console.log(list[i]);
+  }
+}`,fields:[F('[1] Loop keyword',keys,'for','A for loop supports initialization, a condition, and an update expression.'),F('[2] Skip the null entry',keys,'continue','continue skips the rest of this iteration and moves to the next one.'),F('[3] Stop once found',keys,'break','break exits the loop immediately.')]},
+{title:'Count down all the way to zero',topic:'Loops',pages:'48–50',prompt:'Assume start is a nonnegative integer. Complete the loop so it prints start, start − 1, and so on, including 0.',code:`function countdown(start) {
+  for ([1] [2] [3])
+    console.log(i);
+}`,fields:[F('[1] Initialization',['var i = start;','var i == start;','var i <= start;','var i < start;'],'var i = start;','Declare i and initialize it with the starting number.'),F('[2] Continue while…',['i<=0;','i<0;','i>0;','i>=0;'],'i>=0;','The condition must include i = 0 so the last number is printed.'),F('[3] Update',['++i','+i','--i','-i'],'--i','--i decreases i by one after each iteration; -i alone does not update it.')],note:'The PDF selects i>0, which stops before printing 0. The stated requirement needs i>=0.',ref:'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for'},
+{title:'Days in each month',topic:'Switch statements',pages:'50–55',prompt:'Complete the calendar logic. As in the PDF, ignore leap years. A default branch is included here to handle all 31-day months.',code:`var daysInMonth;
+var month = new Date().getMonth();
+[1]
+  case 1:
+    daysInMonth = 28; // February; ignore leap years
+    [2]
+  case 3:
+  case 5:
+  case 8:
+  case 10:
+    daysInMonth = 30;
+    [3]
+  default:
+    daysInMonth = 31;
+}`,fields:[F('[1] Select the month branch',['switch (month) {','case (month) {','break {'],'switch (month) {','switch selects a branch using the zero-based month index.'),F('[2] After February',['break;','continue;','while (month);'],'break;','break exits the switch after setting 28. continue requires an enclosing loop, which this snippet does not have.'),F('[3] After a 30-day month',['break;','continue;','while (month);'],'break;','break prevents falling through and overwriting 30 with the default value.')],note:'The PDF incorrectly selects continue after February. It needs break. Its displayed code also omits the 31-day default branch; that branch has been added to make this example complete.',ref:'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/break'},
+{title:'Spot the safe-division bug',topic:'Conditions',pages:'55–57',prompt:'The intended function returns false for a zero denominator and true otherwise. Evaluate the code exactly as written. Select Yes or No for each statement.',code:`function isSafeDivide(numerator, denominator) {
+  if (denominator = 0) { // original line 02
+    return false;
+  } else {
+    return true;
+  }
+}`,fields:[F('The function will always return false.',yesno,'No','The assignment denominator = 0 evaluates to 0, which is falsy, so the function always takes the else branch and returns true.'),F('The operator on line 02 should be !=.',yesno,'No','!= would send nonzero denominators to the false branch. Use === (or == for these numeric inputs) to test for zero.')],explain:'A corrected numeric check is: if (denominator === 0) return false; otherwise return true.'},
+{title:'Evaluate the Boolean expressions',topic:'Conditions',pages:'57–58',prompt:'Given x = 5 and y = 7, determine whether each expression evaluates to true or false.',code:`var x = 5;
+var y = 7;`,fields:[F('x < 7 && y > 6',tf,'True','5 < 7 and 7 > 6 are both true.'),F('x == 6 || y == 6',tf,'False','Neither 5 nor 7 equals 6, so both sides of OR are false.'),F('x !== 7',tf,'True','5 is not strictly equal to 7.'),F('!(x == y)',tf,'True','5 == 7 is false; logical NOT changes false to true.')]},
+{title:'Choose the right popup',topic:'Browser dialogs',pages:'58–60',prompt:'Match each browser popup function to its scenario. Each function may be used more than once.',fields:[F('Let the user enter a street address.',['alert','confirm','prompt'],'prompt','prompt() requests text input and returns the entered string, or null if canceled.'),F('Display an error message without a meaningful return value.',['alert','confirm','prompt'],'alert','alert() displays a message. Its return value is undefined.'),F('Return a value indicating whether the user chose OK or Cancel.',['alert','confirm','prompt'],'confirm','confirm() returns true for OK and false for Cancel.')]},
+{title:'Catch a function-call error',topic:'Error handling',pages:'60–63',prompt:'Complete the supplied unitTest function so an exception thrown while evaluating the expression displays the message "The function does not exist."',code:`function unitTest(expression) {
+  [1] {
+    eval(expression);
+  }
+  [2] (err) {
+    alert("The function does not exist.");
+  }
+}`,fields:[F('[1] Run code that might throw',['catch','finally','try'],'try','Put the code that might throw an exception in a try block.'),F('[2] Handle the exception',['catch','finally','try'],'catch','catch receives the thrown exception and runs the error-handling code.')],explain:'This reproduces the exercise’s behavior: any caught exception displays that message. An exception could have causes other than a missing function. The reviewer displays this example without executing it.'}
+];
+Q.push(...[
+  {
+    "title": "Remainder assignment",
+    "topic": "Operators",
+    "prompt": "After this code runs, the value of x is 0. Is that statement correct? Choose the correction if needed.",
+    "fields": [
+      {
+        "label": "Choose one statement",
+        "options": [
+          "No change is needed",
+          "The value of x is 3",
+          "The value of x is 5",
+          "The value of x is undefined"
+        ],
+        "answer": "No change is needed",
+        "why": "15 % 5 is 0. The %= operator stores that remainder back in x.",
+        "also": []
+      }
+    ],
+    "radio": true,
+    "code": "var x = 15;\nx %= 5;"
+  },
+  {
+    "title": "Change a paragraph dynamically",
+    "topic": "DOM & strings",
+    "prompt": "Complete changeText() so the paragraph displays the value returned by randomQuote().",
+    "fields": [
+      {
+        "label": "Choose the assignment",
+        "options": [
+          "document.getElementById(\"tester\").value = randomQuote();",
+          "document.getElementById(\"tester\").title = randomQuote();",
+          "document.getElementById(\"tester\").innerHTML = randomQuote();",
+          "document.getElementById(\"tester\").script = randomQuote();"
+        ],
+        "answer": "document.getElementById(\"tester\").innerHTML = randomQuote();",
+        "why": "innerHTML changes the content inside the paragraph. value is not its displayed content, title is a tooltip, and script is not the paragraph-content property.",
+        "also": []
+      }
+    ],
+    "radio": true,
+    "code": "<p id=\"tester\" onclick=\"changeText()\">Click to change the content.</p>\n<input type=\"button\" value=\"Change Text\" onclick=\"changeText()\">\n\nfunction changeText() {\n  // Choose the assignment below.\n}"
+  },
+  {
+    "title": "Copy a list and keep its formatting",
+    "topic": "DOM & strings",
+    "prompt": "Complete showList() to copy the animals into the div while preserving the bold formatting of Cat.",
+    "fields": [
+      {
+        "label": "[1] Find the source elements",
+        "options": [
+          "getElementsByTagName(\"li\")",
+          "getElementsByTagName(\"ul\")",
+          "getElementsByClassName(\"li\")",
+          "getElementByClassName(\"ul\")"
+        ],
+        "answer": "getElementsByTagName(\"li\")",
+        "why": "Selecting li elements copies each entry. Selecting the single ul also works here and copies its list-item markup. The source HTML has no class attributes.",
+        "also": [
+          "getElementsByTagName(\"ul\")"
+        ]
+      },
+      {
+        "label": "[2] Find the output div",
+        "options": [
+          "getElementById",
+          "getElementsByTagName",
+          "getElementsByClassName",
+          "querySelector"
+        ],
+        "answer": "getElementById",
+        "why": "getElementById(\"list\") returns the div whose id is list. querySelector would need \"#list\", and the collection methods do not return this one element.",
+        "also": []
+      },
+      {
+        "label": "[3] Write formatted content",
+        "options": [
+          "innerText",
+          "innerHTML",
+          "textContent"
+        ],
+        "answer": "innerHTML",
+        "why": "innerHTML parses the copied markup so the bold tag is rendered.",
+        "also": []
+      },
+      {
+        "label": "[4] Read formatted content",
+        "options": [
+          "innerText",
+          "innerHTML",
+          "textContent"
+        ],
+        "answer": "innerHTML",
+        "why": "Read the original HTML, including <b>Cat</b>. innerText and textContent discard those tags.",
+        "also": []
+      }
+    ],
+    "code": "<p>Animals</p>\n<ul>\n  <li>Dog</li>\n  <li><b>Cat</b></li>\n  <li>Lion</li>\n</ul>\n<button onclick=\"showList()\">Show List</button>\n<div id=\"list\"></div>\n\nfunction showList() {\n  var list = document.[1];\n  for (var i = 0; i < list.length; i++) {\n    document.[2](\"list\").[3] += list[i].[4];\n  }\n}",
+    "note": "The PDF omits getElementById from the output-element menu and selects an incompatible collection method. Its innerText selection also loses the requested formatting. The menu and key are repaired here; either li or ul is accepted for the source collection.",
+    "ref": "https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML"
+  },
+  {
+    "title": "Swap an image on hover",
+    "topic": "Mouse events",
+    "prompt": "An image shows the sun. While the pointer is over it, show the moon; when the pointer leaves, show the sun again. Choose two event handlers attached directly to the image.",
+    "fields": [
+      {
+        "label": "Pointer leaves",
+        "options": [
+          "onmouseup",
+          "onmouseout",
+          "onmosedown",
+          "onmouseover",
+          "onmouseenter"
+        ],
+        "answer": "onmouseout",
+        "why": "onmouseout handles the pointer leaving the image.",
+        "also": []
+      },
+      {
+        "label": "Pointer enters",
+        "options": [
+          "onmouseup",
+          "onmouseout",
+          "onmosedown",
+          "onmouseover",
+          "onmouseenter"
+        ],
+        "answer": "onmouseover",
+        "why": "onmouseover handles entry. onmouseenter also works for a handler attached directly to the image.",
+        "also": [
+          "onmouseenter"
+        ]
+      }
+    ],
+    "multi": true,
+    "note": "The PDF accepts only onmouseout + onmouseover. This reviewer also accepts onmouseout + onmouseenter for the stated image behavior. The misspelled onmosedown option is preserved from the PDF.",
+    "ref": "https://developer.mozilla.org/en-US/docs/Web/API/Element/mouseenter_event"
+  },
+  {
+    "title": "Display each room on a new line",
+    "topic": "DOM & loops",
+    "prompt": "Choose the line that adds each room exactly once, with a line break after it. A corrected fifth choice has been added to the original four options.",
+    "fields": [
+      {
+        "label": "Choose the loop body",
+        "options": [
+          "document.getElementById(\"body\").innerHTML = rooms[i] + line.innerHTML;",
+          "document.getElementById(\"para\").innerHTML += rooms[i] + line.innerHTML;",
+          "document.getElementById(\"para\").innerHTML += i + rooms + line.innerHTML;",
+          "document.getElementById(\"body\").innerHTML += rooms + i;",
+          "document.getElementById(\"para\").innerHTML += rooms[i] + \"<br>\";"
+        ],
+        "answer": "document.getElementById(\"para\").innerHTML += rooms[i] + \"<br>\";",
+        "why": "Append the current room plus a literal <br>. line refers to the same paragraph being updated, so appending line.innerHTML would repeat previously added content.",
+        "also": []
+      }
+    ],
+    "radio": true,
+    "code": "<body id=\"body\">\n  <p id=\"para\"><br></p>\n</body>\n\nvar line = document.getElementById(\"para\");\nvar rooms = [\"Single\", \"Double\", \"Triple\", \"Suite\"];\nfor (var i = 0; i < rooms.length; i++) {\n  // Choose the line below.\n}",
+    "note": "The PDF marks B, but line and the output paragraph are the same element. B duplicates accumulated content on later iterations. The added fifth option uses a separate line-break string.",
+    "ref": "https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML"
+  },
+  {
+    "title": "Complete the calculator",
+    "topic": "Forms & numbers",
+    "prompt": "Fill the three roles: read a, read b, then display their numeric sum. Assume both inputs contain valid numeric literals. This exercise retains the PDF’s eval() code choices.",
+    "fields": [
+      {
+        "label": "[1] Read numeric input a",
+        "options": [
+          "var b = eval(document.getElementById(\"b\").value);",
+          "document.getElementById(\"result\").value = a + b;",
+          "var a = eval(document.getElementById(\"a\").value);",
+          "var result = eval(document.getElementById(\"result\"));",
+          "var b = eval(document.getElementById(\"b\"));",
+          "var a = eval(document.getElementById(\"a\"));",
+          "var result = a + b;"
+        ],
+        "answer": "var a = eval(document.getElementById(\"a\").value);",
+        "why": "Read the input’s .value before evaluating its numeric text. Passing the input element itself to eval returns that object.",
+        "also": []
+      },
+      {
+        "label": "[2] Read numeric input b",
+        "options": [
+          "var b = eval(document.getElementById(\"b\").value);",
+          "document.getElementById(\"result\").value = a + b;",
+          "var a = eval(document.getElementById(\"a\").value);",
+          "var result = eval(document.getElementById(\"result\"));",
+          "var b = eval(document.getElementById(\"b\"));",
+          "var a = eval(document.getElementById(\"a\"));",
+          "var result = a + b;"
+        ],
+        "answer": "var b = eval(document.getElementById(\"b\").value);",
+        "why": "The .value property contains the entered text. Evaluation of a numeric literal gives the number used in addition.",
+        "also": []
+      },
+      {
+        "label": "[3] Display the sum",
+        "options": [
+          "var b = eval(document.getElementById(\"b\").value);",
+          "document.getElementById(\"result\").value = a + b;",
+          "var a = eval(document.getElementById(\"a\").value);",
+          "var result = eval(document.getElementById(\"result\"));",
+          "var b = eval(document.getElementById(\"b\"));",
+          "var a = eval(document.getElementById(\"a\"));",
+          "var result = a + b;"
+        ],
+        "answer": "document.getElementById(\"result\").value = a + b;",
+        "why": "Write a + b to the result input’s value. Assigning a local variable called result does not update the input.",
+        "also": []
+      }
+    ],
+    "code": "<form id=\"calculator\">\n  <input type=\"text\" id=\"a\">\n  <input type=\"text\" id=\"b\">\n  <input type=\"text\" id=\"result\">\n  <input type=\"button\" onclick=\"add()\" value=\"+\">\n</form>\n\nfunction add() {\n  [1]\n  [2]\n  [3]\n}",
+    "note": "The PDF’s first selected line omits .value for input a; it must read the value. The two input reads can run in either order in a program; these labeled slots ask for a, then b. Number(input.value) is the simpler conversion when accepting numbers rather than expressions.",
+    "ref": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/eval"
+  },
+  {
+    "title": "GET and POST form requests",
+    "topic": "HTTP & forms",
+    "prompt": "Select Yes for a true statement and No for a false statement. Consider ordinary browser form submissions and practical implementation limits.",
+    "fields": [
+      {
+        "label": "GET form data length is limited by practical URL-length limits.",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "Yes",
+        "why": "GET encodes form data in the URL. Browsers, servers, or intermediaries can impose URL-length limits; there is no single universal GET size limit.",
+        "also": []
+      },
+      {
+        "label": "Only GET requests should be used for sensitive form data.",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "No",
+        "why": "GET puts values in the URL. Sensitive form values normally belong in a POST body over HTTPS; POST alone does not encrypt them.",
+        "also": []
+      },
+      {
+        "label": "Form POST responses are cached by default.",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "No",
+        "why": "POST responses are not cached by default. HTTP does allow caching under explicit conditions, including freshness information and a matching Content-Location.",
+        "also": []
+      },
+      {
+        "label": "Form POST requests will always remain in browser history.",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "answer": "No",
+        "why": "Always is too strong. POST body data is not encoded in the URL, though browsers can retain navigation entries or resubmission state.",
+        "also": []
+      }
+    ],
+    "note": "The PDF uses simplified caching and history statements. Here, the cache statement explicitly says “by default”; neither “POST is never cacheable” nor “a browser can never retain POST navigation state” is a reliable general rule.",
+    "ref": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods/POST"
+  },
+  {
+    "title": "Fix the spicy-food warning",
+    "topic": "Forms & conditions",
+    "prompt": "Choosing Spicy and clicking Order should show a warning, but no warning appears. Which change fixes the comparison?",
+    "fields": [
+      {
+        "label": "Choose the fix",
+        "options": [
+          "Change line 07 to <button onchange=\"checkWarning();\">Order</button>",
+          "Change line 07 to <button onclick=\"checkWarning;\">Order</button>",
+          "Change line 10 to var option.value = document.forms.orderForm[\"heatIndex\"];",
+          "Change line 10 to var option = document.forms.orderForm[\"heatIndex\"].value;"
+        ],
+        "answer": "Change line 10 to var option = document.forms.orderForm[\"heatIndex\"].value;",
+        "why": "The existing lookup returns the select element. Read .value to compare its selected text with \"Spicy\". The existing onclick already calls the function.",
+        "also": []
+      }
+    ],
+    "radio": true,
+    "code": "01 <form name=\"orderForm\" action=\"#\" method=\"post\">\n02   <select name=\"heatIndex\" required>\n03     <option>Mild</option>\n04     <option>Medium</option>\n05     <option>Spicy</option>\n06   </select>\n07   <button onclick=\"checkWarning()\">Order</button>\n08 </form>\n\n09 function checkWarning() {\n10   var option = document.forms.orderForm[\"heatIndex\"];\n11   if (option == \"Spicy\") {\n12     alert(\"Spicy food. Good Luck!\");\n13   }\n14 }"
+  },
+  {
+    "title": "Display a two-dimensional array",
+    "topic": "Arrays & loops",
+    "prompt": "Arrange the three segments to display every cell of the rectangular board, with a line break after each row. The loop should work for any number of rows and columns.",
+    "fields": [
+      {
+        "label": "[1] Start each row",
+        "options": [
+          "for (var k = 0; k < board[0].length; k++)\n  div.innerHTML = div.innerHTML + board[i][j] + \" \";",
+          "for (i < board.length; i = i + 1) {",
+          "for (var j = 0; j < board[0].length; j = j + 1)\n  div.innerHTML = div.innerHTML + board[i][j] + \" \";",
+          "for (var i = 0; i < board.length; i++) {",
+          "div.innerHTML = div.innerHTML + \"<br>\";\n}",
+          "for (var j = i; j < board[0].length; j++)\n  div.innerHTML = div.innerHTML + board[i][j] + \" \";"
+        ],
+        "answer": "for (var i = 0; i < board.length; i++) {",
+        "why": "Initialize i at 0 and continue while i is below the number of rows.",
+        "also": []
+      },
+      {
+        "label": "[2] Display every cell in that row",
+        "options": [
+          "for (var k = 0; k < board[0].length; k++)\n  div.innerHTML = div.innerHTML + board[i][j] + \" \";",
+          "for (i < board.length; i = i + 1) {",
+          "for (var j = 0; j < board[0].length; j = j + 1)\n  div.innerHTML = div.innerHTML + board[i][j] + \" \";",
+          "for (var i = 0; i < board.length; i++) {",
+          "div.innerHTML = div.innerHTML + \"<br>\";\n}",
+          "for (var j = i; j < board[0].length; j++)\n  div.innerHTML = div.innerHTML + board[i][j] + \" \";"
+        ],
+        "answer": "for (var j = 0; j < board[0].length; j = j + 1)\n  div.innerHTML = div.innerHTML + board[i][j] + \" \";",
+        "why": "Reset j to 0 for every row. Starting j at i skips early cells in later rows.",
+        "also": []
+      },
+      {
+        "label": "[3] Finish the row",
+        "options": [
+          "for (var k = 0; k < board[0].length; k++)\n  div.innerHTML = div.innerHTML + board[i][j] + \" \";",
+          "for (i < board.length; i = i + 1) {",
+          "for (var j = 0; j < board[0].length; j = j + 1)\n  div.innerHTML = div.innerHTML + board[i][j] + \" \";",
+          "for (var i = 0; i < board.length; i++) {",
+          "div.innerHTML = div.innerHTML + \"<br>\";\n}",
+          "for (var j = i; j < board[0].length; j++)\n  div.innerHTML = div.innerHTML + board[i][j] + \" \";"
+        ],
+        "answer": "div.innerHTML = div.innerHTML + \"<br>\";\n}",
+        "why": "Append one line break after the inner loop, then close the outer loop.",
+        "also": []
+      }
+    ],
+    "code": "var div = document.getElementById(\"board\");\nvar board = [\n  [\"-\", \"X\", \"-\", \"X\"],\n  [\"-\", \"O\", \"X\", \"O\"],\n  [\"X\", \"O\", \"-\", \"O\"]\n];\n\n[1]\n  [2]\n  [3]",
+    "note": "The PDF selects the inner loop starting at j = i. It must start at j = 0 to show every column. board[0].length fits this rectangular array; use board[i].length if row lengths can differ.",
+    "ref": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/for"
+  },
+  {
+    "title": "Build the safe-root branches",
+    "topic": "Conditions",
+    "prompt": "Complete the required decision tree. If a is nonnegative, return Math.pow(a, 1 / b). Otherwise, an even b gives the imaginary-result message; an odd b gives -Math.pow(-a, 1 / b). Assume b is a positive integer.",
+    "fields": [
+      {
+        "label": "[1] First condition",
+        "options": [
+          "if (a >= 0) {",
+          "if (b % 2 == 0) {"
+        ],
+        "answer": "if (a >= 0) {",
+        "why": "Handle all nonnegative radicands first.",
+        "also": []
+      },
+      {
+        "label": "[2] Handle a negative radicand",
+        "options": [
+          "} else if (b % 2 == 0) {",
+          "} else if (a >= 0) {",
+          "} else {",
+          "if (b % 2 == 0) {"
+        ],
+        "answer": "} else {",
+        "why": "else handles everything not covered by a >= 0, so a is negative here.",
+        "also": []
+      },
+      {
+        "label": "[3] Test the index",
+        "options": [
+          "} else if (b % 2 == 0) {",
+          "} else if (a >= 0) {",
+          "if (a >= 0) {",
+          "if (b % 2 == 0) {"
+        ],
+        "answer": "if (b % 2 == 0) {",
+        "why": "A remainder of 0 when divided by 2 means b is even.",
+        "also": []
+      },
+      {
+        "label": "[4] Remaining negative-radicand case",
+        "options": [
+          "} else if (b % 2 == 0) {",
+          "} else if (a >= 0) {",
+          "} else {",
+          "} if (a >= 0) {",
+          "} if (b % 2 == 0) {"
+        ],
+        "answer": "} else {",
+        "why": "Within the negative-radicand branch, the remaining positive-integer indexes are odd.",
+        "also": []
+      }
+    ],
+    "code": "function safeRoot(a, b) {\n  [1]\n    return Math.pow(a, 1 / b);\n  [2]\n    [3]\n      return \"Result is an imaginary number\";\n    [4]\n      return -Math.pow(-a, 1 / b);\n    }\n  }\n}"
+  },
+  {
+    "title": "Find invalid variable names",
+    "topic": "JavaScript syntax",
+    "prompt": "Which two lines must change because they use reserved keywords as variable names? Select both. The source’s single-answer format has been corrected.",
+    "fields": [
+      {
+        "label": "First invalid declaration",
+        "options": [
+          "01",
+          "02",
+          "03",
+          "04",
+          "05"
+        ],
+        "answer": "03",
+        "why": "while is a reserved keyword and cannot be a variable name.",
+        "also": []
+      },
+      {
+        "label": "Second invalid declaration",
+        "options": [
+          "01",
+          "02",
+          "03",
+          "04",
+          "05"
+        ],
+        "answer": "05",
+        "why": "break is also a reserved keyword and cannot be a variable name.",
+        "also": []
+      }
+    ],
+    "multi": true,
+    "code": "01 var firstName = \"Jo\";\n02 var lastName = \"Berry\";\n03 var while = Date.now();\n04 var color = \"Red\";\n05 var break = \"No\";",
+    "note": "The PDF asks for one line and marks only line 03. Both line 03 (while) and line 05 (break) are invalid variable declarations, so this reviewer asks for both.",
+    "ref": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Lexical_grammar"
+  },
+  {
+    "title": "Two ways to return a remainder",
+    "topic": "Operators",
+    "prompt": "Choose two complete function bodies that return the remainder of integer a divided by integer b. Assume b is not 0.",
+    "fields": [
+      {
+        "label": "Remainder assignment",
+        "options": [
+          "a = a / b - a;\nreturn a;",
+          "b = b % a;\nreturn b;",
+          "b %= a;\nreturn b;",
+          "a %= b;\nreturn a;",
+          "a = a % b;\nreturn a;",
+          "b = b / a - b;\nreturn b;"
+        ],
+        "answer": "a %= b;\nreturn a;",
+        "why": "a %= b is shorthand for a = a % b. Returning a gives the requested remainder.",
+        "also": []
+      },
+      {
+        "label": "Explicit remainder expression",
+        "options": [
+          "a = a / b - a;\nreturn a;",
+          "b = b % a;\nreturn b;",
+          "b %= a;\nreturn b;",
+          "a %= b;\nreturn a;",
+          "a = a % b;\nreturn a;",
+          "b = b / a - b;\nreturn b;"
+        ],
+        "answer": "a = a % b;\nreturn a;",
+        "why": "a % b computes the remainder in the required operand order. b % a would reverse the division.",
+        "also": []
+      }
+    ],
+    "multi": true,
+    "code": "function remainder(a, b) {\n  // Choose two equivalent bodies below.\n}",
+    "note": "The PDF says “Choose two” but lists only E in its answer key. Both D (a %= b) and E (a = a % b) are correct.",
+    "ref": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Remainder_assignment"
+  }
+]);
+const SOURCES=[[{"file": "JavaScript (1).pdf", "question": 1, "pages": "2–6"}, {"file": "Javascript-1.pdf", "question": 1, "pages": "2–6"}, {"file": "Javascript-2.pdf", "question": 1, "pages": "2–6"}, {"file": "Javascript-3.pdf", "question": 8, "pages": "14–18"}], [{"file": "JavaScript (1).pdf", "question": 2, "pages": "6–8"}, {"file": "Javascript-1.pdf", "question": 2, "pages": "6–8"}, {"file": "Javascript-2.pdf", "question": 2, "pages": "6–8"}], [{"file": "JavaScript (1).pdf", "question": 3, "pages": "8–10"}, {"file": "Javascript-1.pdf", "question": 3, "pages": "8–10"}, {"file": "Javascript-2.pdf", "question": 3, "pages": "8–10"}, {"file": "Javascript-3.pdf", "question": 9, "pages": "18–20"}], [{"file": "JavaScript (1).pdf", "question": 4, "pages": "10–15"}, {"file": "Javascript-1.pdf", "question": 4, "pages": "10–15"}, {"file": "Javascript-2.pdf", "question": 4, "pages": "10–15"}, {"file": "Javascript-3.pdf", "question": 10, "pages": "20–24"}], [{"file": "JavaScript (1).pdf", "question": 5, "pages": "15–16"}, {"file": "Javascript-1.pdf", "question": 5, "pages": "15–16"}, {"file": "Javascript-2.pdf", "question": 5, "pages": "15–16"}, {"file": "Javascript-3.pdf", "question": 11, "pages": "24"}, {"file": "Javascript-4.pdf", "question": 5, "pages": "5–6"}], [{"file": "JavaScript (1).pdf", "question": 6, "pages": "16–17"}, {"file": "Javascript-1.pdf", "question": 6, "pages": "16–17"}, {"file": "Javascript-2.pdf", "question": 6, "pages": "16–17"}, {"file": "Javascript-3.pdf", "question": 12, "pages": "24–26"}], [{"file": "JavaScript (1).pdf", "question": 7, "pages": "17–22"}, {"file": "Javascript-1.pdf", "question": 7, "pages": "17–22"}, {"file": "Javascript-2.pdf", "question": 7, "pages": "17–22"}], [{"file": "JavaScript (1).pdf", "question": 8, "pages": "22–26"}, {"file": "Javascript-1.pdf", "question": 8, "pages": "22–26"}, {"file": "Javascript-2.pdf", "question": 8, "pages": "22–26"}, {"file": "Javascript-3.pdf", "question": 13, "pages": "26–30"}], [{"file": "JavaScript (1).pdf", "question": 9, "pages": "26–30"}, {"file": "Javascript-1.pdf", "question": 9, "pages": "26–30"}, {"file": "Javascript-2.pdf", "question": 9, "pages": "26–30"}, {"file": "Javascript-3.pdf", "question": 14, "pages": "30–34"}], [{"file": "JavaScript (1).pdf", "question": 10, "pages": "30–32"}, {"file": "Javascript-1.pdf", "question": 10, "pages": "30–32"}, {"file": "Javascript-2.pdf", "question": 10, "pages": "30–32"}], [{"file": "JavaScript (1).pdf", "question": 11, "pages": "32–34"}, {"file": "Javascript-1.pdf", "question": 11, "pages": "32–34"}, {"file": "Javascript-2.pdf", "question": 11, "pages": "32–34"}, {"file": "Javascript-3.pdf", "question": 15, "pages": "34–35"}], [{"file": "JavaScript (1).pdf", "question": 12, "pages": "34–37"}, {"file": "Javascript-1.pdf", "question": 12, "pages": "34–37"}, {"file": "Javascript-2.pdf", "question": 12, "pages": "34–37"}, {"file": "Javascript-3.pdf", "question": 16, "pages": "35–38"}], [{"file": "JavaScript (1).pdf", "question": 13, "pages": "37–39"}, {"file": "Javascript-1.pdf", "question": 13, "pages": "37–39"}, {"file": "Javascript-2.pdf", "question": 13, "pages": "37–39"}, {"file": "Javascript-3.pdf", "question": 17, "pages": "38–40"}], [{"file": "JavaScript (1).pdf", "question": 14, "pages": "39–44"}, {"file": "Javascript-1.pdf", "question": 14, "pages": "39–44"}, {"file": "Javascript-2.pdf", "question": 14, "pages": "39–44"}], [{"file": "JavaScript (1).pdf", "question": 15, "pages": "44–48"}, {"file": "Javascript-1.pdf", "question": 15, "pages": "44–48"}, {"file": "Javascript-2.pdf", "question": 15, "pages": "44–48"}], [{"file": "JavaScript (1).pdf", "question": 16, "pages": "48–50"}, {"file": "Javascript-1.pdf", "question": 16, "pages": "48–50"}, {"file": "Javascript-2.pdf", "question": 16, "pages": "48–50"}], [{"file": "JavaScript (1).pdf", "question": 17, "pages": "50–55"}, {"file": "Javascript-1.pdf", "question": 17, "pages": "50–55"}, {"file": "Javascript-2.pdf", "question": 17, "pages": "50–55"}], [{"file": "JavaScript (1).pdf", "question": 18, "pages": "55–57"}, {"file": "Javascript-1.pdf", "question": 18, "pages": "55–57"}, {"file": "Javascript-2.pdf", "question": 18, "pages": "55–57"}, {"file": "Javascript-3.pdf", "question": 20, "pages": "47–49"}], [{"file": "JavaScript (1).pdf", "question": 19, "pages": "57–58"}, {"file": "Javascript-1.pdf", "question": 19, "pages": "57–58"}, {"file": "Javascript-2.pdf", "question": 19, "pages": "57–58"}, {"file": "Javascript-3.pdf", "question": 21, "pages": "49–50"}], [{"file": "JavaScript (1).pdf", "question": 20, "pages": "58–60"}, {"file": "Javascript-1.pdf", "question": 20, "pages": "58–60"}, {"file": "Javascript-2.pdf", "question": 20, "pages": "58–60"}], [{"file": "JavaScript (1).pdf", "question": 21, "pages": "60–63"}, {"file": "Javascript-1.pdf", "question": 21, "pages": "60–63"}, {"file": "Javascript-2.pdf", "question": 21, "pages": "60–63"}], [{"file": "Javascript-1.pdf", "question": 22, "pages": "63"}, {"file": "Javascript-3.pdf", "question": 22, "pages": "50–51"}, {"file": "Javascript-4.pdf", "question": 6, "pages": "6–7"}], [{"file": "Javascript-3.pdf", "question": 1, "pages": "2–3"}, {"file": "Javascript-4.pdf", "question": 1, "pages": "2–3"}], [{"file": "Javascript-3.pdf", "question": 2, "pages": "3–5"}], [{"file": "Javascript-3.pdf", "question": 3, "pages": "5–6"}, {"file": "Javascript-4.pdf", "question": 2, "pages": "3"}], [{"file": "Javascript-3.pdf", "question": 4, "pages": "6–7"}, {"file": "Javascript-4.pdf", "question": 3, "pages": "3–4"}], [{"file": "Javascript-3.pdf", "question": 5, "pages": "7–10"}], [{"file": "Javascript-3.pdf", "question": 6, "pages": "10–12"}], [{"file": "Javascript-3.pdf", "question": 7, "pages": "12–14"}, {"file": "Javascript-4.pdf", "question": 4, "pages": "4–5"}], [{"file": "Javascript-3.pdf", "question": 18, "pages": "40–42"}], [{"file": "Javascript-3.pdf", "question": 19, "pages": "42–47"}], [{"file": "Javascript-3.pdf", "question": 23, "pages": "51–52"}, {"file": "Javascript-4.pdf", "question": 7, "pages": "7–8"}], [{"file": "Javascript-3.pdf", "question": 24, "pages": "52–53"}, {"file": "Javascript-4.pdf", "question": 8, "pages": "8"}]];
+Q.forEach((q,i)=>{q.id=i;q.sources=SOURCES[i];q.pages=q.sources[0].pages;});
+// Give long code segments short selectors while keeping the complete bank visible.
+Q[29].bank=Q[29].fields[0].options.slice();
+Q[29].fields.forEach(f=>{f.answer='Segment '+String.fromCharCode(65+Q[29].bank.indexOf(f.answer));f.options=Q[29].bank.map((_,i)=>'Segment '+String.fromCharCode(65+i));});
+const $=id=>document.getElementById(id);
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STORAGE='javascript-practice-studio-v1';
+const fresh=(order=Q.map(q=>q.id),mode='all')=>({version:1,order,mode,pos:0,answers:{},view:'quiz'});
+let state=fresh(),canSave=true;
+function valid(s){return s&&s.version===1&&Array.isArray(s.order)&&s.order.length>0&&new Set(s.order).size===s.order.length&&s.order.every(id=>Number.isInteger(id)&&Q[id])&&Number.isInteger(s.pos)&&s.pos>=0&&s.pos<s.order.length&&['quiz','summary'].includes(s.view)&&['all','missed'].includes(s.mode)&&s.answers&&typeof s.answers==='object'&&Object.entries(s.answers).every(([id,a])=>Q[id]&&a&&typeof a.checked==='boolean'&&Array.isArray(a.values)&&a.values.length===Q[id].fields.length&&a.values.every((v,i)=>v===''||Q[id].fields[i].options.includes(v))&&(!Q[id].multi||new Set(a.values.filter(Boolean)).size===a.values.filter(Boolean).length)&&(!a.checked||a.values.every(v=>v!=='')));}
+try{const saved=JSON.parse(localStorage.getItem(STORAGE)||'null');if(valid(saved)){state=saved;if(state.mode==='all'){const missing=Q.map(q=>q.id).filter(id=>!state.order.includes(id));state.order.push(...missing);if(missing.length&&state.view==='summary'){state.pos=state.order.length-missing.length;state.view='quiz';}}}localStorage.setItem(STORAGE,JSON.stringify(state));}catch(e){canSave=false;}
+const current=()=>Q[state.order[state.pos]];
+const attempt=id=>state.answers[id];
+const correct=(f,v)=>v===f.answer||f.also.includes(v);
+function matchSelections(q,values){
+ const remaining=[...values].filter(Boolean),matched=q.fields.map(()=>null);
+ q.fields.forEach((f,i)=>{const j=remaining.findIndex(v=>correct(f,v));if(j>=0)matched[i]=remaining.splice(j,1)[0];});
+ return matched.map(v=>v===null?(remaining.shift()||''):v);
+}
+const points=id=>{const q=Q[id],values=q.multi?matchSelections(q,attempt(id)?.values||[]):attempt(id)?.values||[];return q.fields.reduce((n,f,i)=>n+Number(correct(f,values[i])),0);};
+const allRight=id=>attempt(id)?.checked&&points(id)===Q[id].fields.length;
+function totals(){const checked=state.order.filter(id=>attempt(id)?.checked),missed=checked.filter(id=>!allRight(id));return {checked,missed,earned:checked.reduce((n,id)=>n+points(id),0),possible:checked.reduce((n,id)=>n+Q[id].fields.length,0),whole:checked.length-missed.length};}
+function save(){if(canSave)try{localStorage.setItem(STORAGE,JSON.stringify(state));}catch(e){canSave=false;}$('save-status').textContent=canSave?'Progress saved in this browser':'Progress lasts while this page stays open';}
+function move(pos){state.pos=pos;state.view='quiz';render();$('q-title').focus();$('main').scrollIntoView({block:'start',behavior:'auto'});}
+function showSummary(){state.view='summary';render();$('summary-title').focus();$('main').scrollIntoView({block:'start',behavior:'auto'});}
+function statusName(id){return !attempt(id)?.checked?'Not checked':allRight(id)?'Correct':'Needs review';}
+function render(){
+  const t=totals(),q=current(),n=state.order.length;
+  $('round-label').textContent=state.mode==='missed'?'Retry round · missed questions':'Your study session';
+  $('deck-count').textContent=n;
+  $('progress-text').textContent=`${t.checked.length} of ${n} questions checked`;
+  $('position-text').textContent=state.view==='summary'?'Round results':`Question ${state.pos+1} of ${n}`;
+  $('fill').style.width=`${100*t.checked.length/n}%`;
+  $('progress').setAttribute('aria-valuemax',n);$('progress').setAttribute('aria-valuenow',t.checked.length);
+  $('map').innerHTML=state.order.map((id,pos)=>`<button data-pos="${pos}" class="${attempt(id)?.checked?(allRight(id)?'good':'bad'):''} ${state.view==='quiz'&&pos===state.pos?'current':''}" ${state.view==='quiz'&&pos===state.pos?'aria-current="step"':''} title="${esc(Q[id].title)} — ${statusName(id)}" aria-label="Question ${id+1}: ${esc(Q[id].title)}. ${statusName(id)}">${id+1}</button>`).join('');
+  $('map').querySelectorAll('button').forEach(b=>b.onclick=()=>move(Number(b.dataset.pos)));
+  $('jump').innerHTML=state.order.map((id,pos)=>`<option value="${pos}" ${pos===state.pos?'selected':''}>Q${id+1} · ${esc(Q[id].title)} — ${statusName(id)}</option>`).join('');
+  $('stats').innerHTML=`<span class="eyebrow">This round</span><div class="statline"><span>Fully correct</span><b>${t.whole} / ${n}</b></div><div class="statline"><span>To review</span><b>${t.missed.length}</b></div><div class="statline"><span>Selection score</span><b>${t.earned} / ${t.possible}</b></div><div class="statline"><span>Accuracy</span><b>${t.possible?Math.round(t.earned/t.possible*100)+'%':'—'}</b></div><p style="margin-bottom:0">Score includes checked selections only.</p>`;
+  if(state.view==='summary')renderSummary(t);else renderQuestion(q);
+  save();
+}
+function renderQuestion(q){
+  const a=attempt(q.id)||{values:q.fields.map(()=>''),checked:false},checked=a.checked,p=points(q.id);
+  const code=q.code?`<div class="codebox"><div class="code-label"><span>JavaScript</span><span>${q.code.match(/\[[1-4]\]/)?'Fill the numbered blanks':'Trace the code'}</span></div><pre><code>${esc(q.code).replace(/\[([1-4])\]/g,'<span class="slot">[$1]</span>')}</code></pre></div>`:'';
+  let fields;
+  if(q.multi){
+   const matched=matchSelections(q,a.values);
+   fields=`<fieldset class="choices"><legend>Choose exactly ${q.fields.length} options</legend>${q.fields[0].options.map((o,j)=>{
+    const selected=a.values.includes(o),ok=q.fields.some((f,i)=>matched[i]===o&&correct(f,o)),validOption=q.fields.some(f=>correct(f,o));
+    return `<label class="option ${checked?(selected?(ok?'good':'bad'):validOption?'good':''):''}"><input type="checkbox" name="multi-answer" value="${esc(o)}" ${selected?'checked':''} ${checked?'disabled':''}><span>${String.fromCharCode(65+j)}. ${esc(o)}${checked?(selected?(ok?' ✓ Correct selection':' × Your selection'):validOption?' ✓ Valid option':''):''}</span></label>`;
+   }).join('')}</fieldset>`;
+  }
+  else if(q.radio){const f=q.fields[0];fields=`<fieldset class="choices"><legend>${esc(f.label)}</legend>${f.options.map((o,j)=>`<label class="option ${checked?(correct(f,o)?'good':a.values[0]===o?'bad':''):''}"><input type="radio" name="answer" value="${esc(o)}" ${a.values[0]===o?'checked':''} ${checked?'disabled':''}><span>${String.fromCharCode(65+j)}. ${esc(o)}${checked&&correct(f,o)?' ✓ Correct answer':''}${checked&&a.values[0]===o&&!correct(f,o)?' × Your answer':''}</span></label>`).join('')}</fieldset>`;}
+  else fields=`<div class="fields">${q.fields.map((f,i)=>{const ok=correct(f,a.values[i]);return `<div class="field ${f.label.length>58?'wide':''} ${checked?(ok?'good':'bad'):''}"><label for="answer-${i}">${esc(f.label)}</label><select id="answer-${i}" data-field="${i}" ${checked?'disabled':''} ${checked?'aria-describedby="explain-'+i+'"':''}><option value="">Choose an answer…</option>${f.options.map(o=>`<option value="${esc(o)}" ${a.values[i]===o?'selected':''}>${esc(o)}</option>`).join('')}</select>${checked?`<div class="explain" id="explain-${i}"><span class="result-label">${ok?'✓ Correct':`× Incorrect · Correct: <code>${esc(f.answer)}</code>`}</span>${esc(f.why)}</div>`:''}</div>`;}).join('')}</div>`;
+  const feedback=checked?`<section class="feedback ${p===q.fields.length?'good':p===0?'bad':'partial'}" tabindex="-1" id="feedback" aria-labelledby="feedback-title"><h3 id="feedback-title">${p===q.fields.length?'✓ You got it!':p===0?'Let’s work through this.':'You’re partway there.'}</h3><p>${p} of ${q.fields.length} selections correct.${p===q.fields.length?' Every part is correct.':' Review the marked answers and explanations above.'}</p>${q.radio?`<p>${esc(q.fields[0].why)}</p>`:''}${q.multi?q.fields.map((f,i)=>`<p><strong>${correct(f,matchSelections(q,a.values)[i])?'✓':'×'} ${esc(f.label)}:</strong> ${!correct(f,matchSelections(q,a.values)[i])?'Correct: '+esc(f.answer)+'. ':''}${esc(f.why)}</p>`).join(''):''}${q.explain?`<p>${esc(q.explain)}</p>`:''}${q.note?`<div class="source-note"><strong>Note about the PDF answer key</strong>${esc(q.note)} <a href="${q.ref}" target="_blank" rel="noopener noreferrer">Read the reference ↗</a></div>`:''}</section>`:'';
+  $('screen').innerHTML=`<article class="card"><div class="question-head"><div class="meta"><span class="pill">${esc(q.topic)}</span><span>Question ${q.id+1}</span>${q.id>=21?'<span class="pill">Added</span>':''}<span>${esc(q.sources[0].file)} · Q${q.sources[0].question} · p. ${esc(q.pages)}</span></div><h2 tabindex="-1" id="q-title">${esc(q.title)}</h2><p class="prompt">${esc(q.prompt)}</p><details class="source-list"><summary>Source locations (${q.sources.length})</summary><ul>${q.sources.map(src=>`<li>${esc(src.file)} · Question ${src.question} · Pages ${esc(src.pages)}</li>`).join('')}</ul>${q.sources.length>1?'<p>Repeated copies are included only once in this reviewer.</p>':''}</details></div><form id="answer-form"><div class="workspace ${q.code&&q.code.split('\n').length>9&&!q.radio?'split':''}">${code}<div class="answer-area">${q.bank?`<div class="code-bank" aria-label="Code segments">${q.bank.map((segment,i)=>`<div class="code-segment"><strong>Segment ${String.fromCharCode(65+i)}</strong><pre><code>${esc(segment)}</code></pre></div>`).join('')}</div>`:''}<div class="answer-title"><b>Your answer${q.fields.length>1?'s':''}</b><span>${q.fields.length} selection${q.fields.length>1?'s':''} · ${checked?'Checked':'No answers revealed yet'}</span></div>${fields}</div>${feedback}</div><div class="actions"><button type="button" id="previous" ${state.pos===0?'disabled':''}>← Previous</button><div class="right"><span class="hint" id="selection-hint"></span>${!checked?'<button type="button" id="skip" class="quiet">Skip</button><button type="submit" id="check" class="primary">Check answer</button>':'<button type="button" id="next" class="primary">'+(state.pos===state.order.length-1?'View results':'Next question →')+'</button>'}</div></div></form></article>`;
+  $('previous').onclick=()=>move(state.pos-1);
+  if(checked){$('next').onclick=()=>state.pos===state.order.length-1?showSummary():move(state.pos+1);}
+  else{
+    const record=(i,value)=>{if(!attempt(q.id))state.answers[q.id]={values:q.fields.map(()=>''),checked:false};state.answers[q.id].values[i]=value;updateCheck();save();};
+    $('screen').querySelectorAll('select[data-field]').forEach(s=>s.onchange=()=>record(Number(s.dataset.field),s.value));
+    $('screen').querySelectorAll('input[name="answer"]').forEach(r=>r.onchange=()=>record(0,r.value));
+    $('screen').querySelectorAll('input[name="multi-answer"]').forEach(box=>box.onchange=()=>{
+      const selected=Array.from($('screen').querySelectorAll('input[name="multi-answer"]')).filter(b=>b.checked).map(b=>b.value);
+      if(selected.length>q.fields.length){box.checked=false;return;}
+      state.answers[q.id]={values:[...selected,...Array(q.fields.length-selected.length).fill('')],checked:false};updateCheck();save();
+    });
+    $('skip').onclick=()=>state.pos===state.order.length-1?showSummary():move(state.pos+1);
+    $('answer-form').onsubmit=e=>{e.preventDefault();const ans=attempt(q.id);if(!ans||ans.checked||ans.values.some(v=>!v))return;if(q.multi)ans.values=matchSelections(q,ans.values);ans.checked=true;render();$('feedback').focus();$('announce').textContent=`Question ${q.id+1}: ${points(q.id)} of ${q.fields.length} selections correct.`;};
+    updateCheck();
+  }
+}
+function updateCheck(){const q=current(),values=attempt(q.id)?.values||[],count=values.filter(Boolean).length;if($('check'))$('check').disabled=count!==q.fields.length;if(q.multi&&!attempt(q.id)?.checked)$('screen').querySelectorAll('input[name="multi-answer"]').forEach(b=>b.disabled=count>=q.fields.length&&!b.checked);if($('selection-hint'))$('selection-hint').textContent=`${count}/${q.fields.length} selected`;}
+function renderSummary(t){
+ const n=state.order.length,unanswered=n-t.checked.length,accuracy=t.possible?Math.round(t.earned/t.possible*100):null;
+ $('screen').innerHTML=`<section class="card summary"><div class="eyebrow">${unanswered?'Progress so far':'Round complete'}</div><h2 id="summary-title" tabindex="-1" style="margin-top:8px">${!t.checked.length?'Your first answer is waiting.':!unanswered&&!t.missed.length?'Every question, understood.':'Make your next round count.'}</h2><p class="muted">${unanswered?`${unanswered} question${unanswered===1?' is':'s are'} still unchecked.`:'You have checked every question in this round.'} Accuracy is based on individual selections, with partial credit.</p><div style="margin-top:25px"><div class="big">${accuracy===null?'—':accuracy+'%'}</div><span class="muted">${t.earned} of ${t.possible} checked selections correct</span></div><div class="scorecards"><div class="scorebox"><b>${t.whole}</b><span>Fully correct</span></div><div class="scorebox"><b>${t.missed.length}</b><span>Need review</span></div><div class="scorebox"><b>${unanswered}</b><span>Unchecked</span></div></div><div class="summary-actions">${unanswered?'<button id="continue" class="primary">Continue unanswered →</button>':''}<button id="retry" ${t.missed.length?'':'disabled'} class="${unanswered?'':'primary'}">Retry missed questions (${t.missed.length})</button><button id="new-round">New full round</button></div><p class="hint">Retry starts a fresh round containing only questions with incorrect selections. This is a practice score, not the PDF’s scaled exam score.</p><div class="review-list">${state.order.map((id,pos)=>`<div class="review-row"><div><strong>Q${id+1} · ${esc(Q[id].title)}</strong><span>${statusName(id)}${attempt(id)?.checked?' · '+points(id)+'/'+Q[id].fields.length+' selections':''}</span></div><button class="small" data-review="${pos}">${attempt(id)?.checked?'Review':'Answer'}</button></div>`).join('')}</div></section>`;
+ $('screen').querySelectorAll('[data-review]').forEach(b=>b.onclick=()=>move(Number(b.dataset.review)));
+ if($('continue'))$('continue').onclick=()=>move(state.order.findIndex(id=>!attempt(id)?.checked));
+ $('retry').onclick=()=>{if(!t.missed.length)return;state=fresh([...t.missed],'missed');render();$('q-title').focus();$('main').scrollIntoView({block:'start'});};
+ $('new-round').onclick=()=>$('reset-dialog').showModal();
+}
+$('jump').onchange=e=>move(Number(e.target.value));
+$('summary-side').onclick=showSummary;$('summary-mobile').onclick=showSummary;
+$('shuffle').onclick=()=>{const id=current().id;for(let i=state.order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[state.order[i],state.order[j]]=[state.order[j],state.order[i]];}state.pos=state.order.indexOf(id);render();$('announce').textContent='Question order shuffled. Your answers are preserved.';};
+$('reset').onclick=()=>$('reset-dialog').showModal();$('cancel-reset').onclick=()=>$('reset-dialog').close();
+$('confirm-reset').onclick=()=>{$('reset-dialog').close();state=fresh();render();$('q-title').focus();$('main').scrollIntoView({block:'start'});};
+render();
+</script>
+</body>
+</html>
